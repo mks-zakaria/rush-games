@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rush Games — quick, free, all-ages puzzle &amp; arcade games</title>
+<meta name="description" content="Rush is a series of small, addictive, all-ages puzzle and arcade games. Free, offline, no ads, no tracking.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#1a0838; color:#ece6ff;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif; }
+  a { color:#7CFFB2; text-decoration:none; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+  header { text-align:center; padding:64px 20px 28px;
+    background:radial-gradient(120% 80% at 50% 0%, #3a1568 0%, #1a0838 60%); }
+  header h1 { font-size:2.6rem; margin:0 0 8px; }
+  header .accent { color:#ff6ec7; }
+  header p { font-size:1.15rem; color:#cbbff0; margin:0 auto; max-width:560px; }
+  .badges { margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .badge { background:#ffffff14; border:1px solid #ffffff22; border-radius:999px;
+    padding:7px 14px; font-size:.85rem; font-weight:600; }
+  h2 { font-size:1.3rem; margin:40px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .card { background:#2a0e52; border:1px solid #43287e; border-radius:16px; padding:16px;
+    text-align:center; transition:transform .12s ease, border-color .12s ease; }
+  .card:hover { transform:translateY(-3px); border-color:#7b5bd6; }
+  .card img { width:72px; height:72px; border-radius:18px; display:block; margin:0 auto 10px; }
+  .card .name { font-weight:700; font-size:1rem; }
+  .card .tag { color:#a99ed3; font-size:.8rem; margin-top:3px; line-height:1.35; }
+  footer { text-align:center; color:#9b8fce; font-size:.9rem; padding:48px 20px 60px; }
+  footer a { margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Rush <span class="accent">Games</span></h1>
+    <p>Small, addictive, all-ages puzzle &amp; arcade games you can play in one hand —
+       on the bus, in a queue, anywhere.</p>
+    <div class="badges">
+      <span class="badge">Free</span>
+      <span class="badge">No ads</span>
+      <span class="badge">No tracking</span>
+      <span class="badge">Plays offline</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>The games</h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="support.html">Support</a> ·
+    <a href="mailto:contact.agrilogy@gmail.com">Contact</a>
+    <p>© 2026 Zakaria Makhkhas. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const GAMES = [
+    ["gem","Gem Rush","Match-3 puzzle blast"],
+    ["double","Double Rush","Swipe, merge, double up"],
+    ["block","Block Rush","Drag blocks, clear lines"],
+    ["word","Word Rush","Guess the word from clues"],
+    ["pour","Pour Rush","Sort the colors, fill tubes"],
+    ["bubble","Bubble Rush","Aim, shoot, pop bubbles"],
+    ["moto","Moto Rush","2D motocross hill racing"],
+    ["dodge","Dodge Rush","One finger, dodge it all"],
+    ["sum","Sum Rush","Chain numbers, beat the clock"],
+    ["grid","Grid Rush","Mini-Sudoku logic"],
+    ["drop","Drop Rush","Drop & merge to climb"],
+    ["flow","Flow Rush","Rotate pipes, link it up"],
+    ["link","Link Rush","Connect every matching pair"],
+    ["memo","Memo Rush","Repeat the glowing pattern"],
+    ["aim","Aim Rush","Tap targets, dodge bombs"],
+    ["color","Color Rush","Word vs color reflex test"],
+    ["tap","Tap Rush","Tap fast, never miss"],
+    ["moto3d","Moto 3D","Full 3D motocross dash"],
+  ];
+  const grid = document.getElementById("grid");
+  for (const [id,name,tag] of GAMES) {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<img src="icons/${id}.png" alt="${name} icon" loading="lazy">
+      <div class="name">${name}</div><div class="tag">${tag}</div>`;
+    grid.appendChild(c);
+  }
+</script>
+</body>
+</html>
